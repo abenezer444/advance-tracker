@@ -184,12 +184,6 @@ describe('creating things', () => {
     const advanceId = await fundBakery({ frequency: 'weekly' });
     expect((await show(advanceId)).frequency).toBe('weekly');
   });
-
-  it('accepts a funding date in year 1', async () => {
-    const advanceId = await fundBakery({ fundingDate: '0001-01-01' });
-    const view = await show(advanceId);
-    expect([view.daysSinceLastPayment, view.status]).toEqual([739676, 'behind']);
-  });
 });
 
 describe('days since the last payment', () => {

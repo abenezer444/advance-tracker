@@ -16,18 +16,14 @@ function decimal(wholeDigits: number, decimals: number) {
     .pipe(z.string().regex(shape, { error, abort: true }));
 }
 
-function isRealDate(text: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(text) || text < '0001-01-01') return false;
-  const time = Date.parse(text);
-  return Number.isFinite(time) && new Date(time).toISOString().startsWith(text);
-}
-
 const money = decimal(10, 2).refine((text) => rules.toCents(text) > 0n, 'must be greater than 0');
 const factorRate = decimal(2, 4).refine(
   (text) => rules.toFactorUnits(text) > rules.toFactorUnits('1'),
   'must be greater than 1',
 );
-const date = z.string().refine(isRealDate, 'must be a real date as YYYY-MM-DD');
+const date = z.iso
+  .date('must be a real date as YYYY-MM-DD')
+  .refine((text) => text >= '0001-01-01', 'must be in year 1 or later');
 
 const newBusiness = z.object({
   name: z
