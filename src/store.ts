@@ -68,12 +68,24 @@ export async function businessExists(pool: Pool, businessId: number): Promise<bo
 
 export async function addAdvance(
   pool: Pool,
-  advance: { businessId: number; fundedCents: bigint; factorRate: string; fundingDate: string; frequency: Frequency },
+  advance: {
+    businessId: number;
+    fundedCents: bigint;
+    factorRate: string;
+    fundingDate: string;
+    frequency: Frequency;
+  },
 ): Promise<number> {
   const result = await pool.query<{ id: number }>(
     `INSERT INTO advances (business_id, funded_cents, factor_rate, funded_on, frequency)
      VALUES ($1, $2, $3, $4, $5) RETURNING id`,
-    [advance.businessId, advance.fundedCents, advance.factorRate, advance.fundingDate, advance.frequency],
+    [
+      advance.businessId,
+      advance.fundedCents,
+      advance.factorRate,
+      advance.fundingDate,
+      advance.frequency,
+    ],
   );
   return first(result.rows).id;
 }
